@@ -1,0 +1,10 @@
+.publication-icon{width:88px;height:88px;object-fit:contain;margin-bottom:24px}
+.publication-content{line-height:1.75;overflow-wrap:anywhere}
+.publication-content h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:1.4em 0 .6em}
+.publication-content h2:first-child{margin-top:0}
+.publication-content h3{font:700 24px Manrope,sans-serif;margin:1.5em 0 .5em}
+.publication-content a{text-decoration:underline;text-underline-offset:3px}
+.publication-content code{overflow-wrap:anywhere}
+.publication-content dt{font-weight:700;margin-top:12px}.publication-content dd{margin-left:0;color:var(--muted)}
+.publication-content img{max-width:100%;height:auto}.publication-locale{color:var(--muted);font-size:14px;line-height:1.6}
+.publication-language{font:inherit;background:var(--white);color:var(--ink);padding:8px;max-width:180px;border:1px solid #17211b40;border-radius:6px}
