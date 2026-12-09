@@ -1,0 +1,15 @@
+{
+  "format": "victordev.catalog",
+  "schema": 1,
+  "projects": [
+    {
+      "project_id": "ffdb9aa0-af14-4b01-9018-7d6fbabb6c39",
+      "repository_url": "https://github.com/CctrGy/PortWaver",
+      "source_ref": "d3b99dba7a94968364960ab331ff0ccf70a21e1b",
+      "slug": "PortWaver",
+      "order": 30,
+      "featured": false,
+      "fair": true
+    }
+  ]
+}
