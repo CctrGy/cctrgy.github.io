@@ -1,0 +1,31 @@
+{
+  "1ef3736d-9a9d-4eaa-80b3-10607fc1934b": {
+    "project_id": "1ef3736d-9a9d-4eaa-80b3-10607fc1934b",
+    "slug": "ProjectBench",
+    "name": "ProjectBench",
+    "summary": "Taller local para organizar proyectos de software, electrónica y PCB, documentación, herramientas y materiales.",
+    "repository_url": null,
+    "channels": {
+      "issues": null,
+      "discussions": null
+    },
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "SQLite",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "placement": {
+      "featured": false,
+      "fair": false
+    },
+    "source": {
+      "repository": null,
+      "commit": null,
+      "status": "local-unversioned-draft",
+      "manifest_sha256": "358fc66d665842bed24919e022528c22217553774c87258b9d7889b9cdf4304c"
+    }
+  }
+}

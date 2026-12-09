@@ -1,0 +1,422 @@
+{
+  "$defs": {
+    "Assets": {
+      "additionalProperties": false,
+      "properties": {
+        "icon": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Icon"
+        },
+        "screenshots": {
+          "items": {
+            "$ref": "#/$defs/Screenshot"
+          },
+          "maxItems": 30,
+          "title": "Screenshots",
+          "type": "array"
+        }
+      },
+      "title": "Assets",
+      "type": "object"
+    },
+    "Channels": {
+      "additionalProperties": false,
+      "properties": {
+        "issues": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issues"
+        },
+        "discussions": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Discussions"
+        }
+      },
+      "title": "Channels",
+      "type": "object"
+    },
+    "Distribution": {
+      "additionalProperties": false,
+      "properties": {
+        "releases_url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Releases Url"
+        },
+        "selected_release": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Release"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "Distribution",
+      "type": "object"
+    },
+    "Locale": {
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "overview": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Overview",
+          "type": "string"
+        },
+        "specs": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Specs",
+          "type": "string"
+        },
+        "installation": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Installation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary",
+        "overview",
+        "specs",
+        "installation"
+      ],
+      "title": "Locale",
+      "type": "object"
+    },
+    "Placement": {
+      "additionalProperties": false,
+      "properties": {
+        "featured": {
+          "default": false,
+          "title": "Featured",
+          "type": "boolean"
+        },
+        "fair": {
+          "default": false,
+          "title": "Fair",
+          "type": "boolean"
+        }
+      },
+      "title": "Placement",
+      "type": "object"
+    },
+    "Release": {
+      "additionalProperties": false,
+      "properties": {
+        "tag": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Tag",
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        },
+        "prerelease": {
+          "title": "Prerelease",
+          "type": "boolean"
+        },
+        "assets": {
+          "items": {
+            "$ref": "#/$defs/ReleaseAsset"
+          },
+          "maxItems": 100,
+          "title": "Assets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "tag",
+        "url",
+        "prerelease",
+        "assets"
+      ],
+      "title": "Release",
+      "type": "object"
+    },
+    "ReleaseAsset": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        },
+        "platform": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Platform"
+        },
+        "architecture": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Architecture"
+        },
+        "hashes_url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hashes Url"
+        }
+      },
+      "required": [
+        "name",
+        "url"
+      ],
+      "title": "ReleaseAsset",
+      "type": "object"
+    },
+    "Screenshot": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "alt": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Alt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "alt"
+      ],
+      "title": "Screenshot",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "victordev.publication",
+      "title": "Format",
+      "type": "string"
+    },
+    "schema": {
+      "const": 1,
+      "title": "Schema",
+      "type": "integer"
+    },
+    "project_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "slug": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+      "title": "Slug",
+      "type": "string"
+    },
+    "repository_url": {
+      "anyOf": [
+        {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Repository Url"
+    },
+    "website_url": {
+      "anyOf": [
+        {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Website Url"
+    },
+    "maturity": {
+      "enum": [
+        "unspecified",
+        "development",
+        "beta",
+        "stable"
+      ],
+      "title": "Maturity",
+      "type": "string"
+    },
+    "license": {
+      "anyOf": [
+        {
+          "maxLength": 120,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "License"
+    },
+    "technologies": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Technologies",
+      "type": "array"
+    },
+    "platforms": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Platforms",
+      "type": "array"
+    },
+    "default_locale": {
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "title": "Default Locale",
+      "type": "string"
+    },
+    "locales": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Locale"
+      },
+      "maxProperties": 20,
+      "minProperties": 1,
+      "title": "Locales",
+      "type": "object"
+    },
+    "assets": {
+      "$ref": "#/$defs/Assets"
+    },
+    "channels": {
+      "$ref": "#/$defs/Channels"
+    },
+    "distribution": {
+      "$ref": "#/$defs/Distribution"
+    },
+    "placement": {
+      "$ref": "#/$defs/Placement"
+    }
+  },
+  "required": [
+    "format",
+    "schema",
+    "project_id",
+    "name",
+    "slug",
+    "repository_url",
+    "website_url",
+    "maturity",
+    "license",
+    "technologies",
+    "platforms",
+    "default_locale",
+    "locales",
+    "assets",
+    "channels",
+    "distribution",
+    "placement"
+  ],
+  "title": "Publication",
+  "type": "object"
+}

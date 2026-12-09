@@ -1,0 +1,19 @@
+# Fuentes públicas para Victor.dev
+
+Esta carpeta es optativa y se versiona con Git. No publica automáticamente.
+Edita datos públicos en publication.json y textos en content/<idioma>/*.md.
+La identidad procede de .project/projectbench.json cuando existe. Conserva el slug y su capitalización.
+Las imágenes seleccionadas se copian expresamente a assets/; las capturas requieren texto alternativo.
+La licencia null indica que no se ha definido. Una release null no habilita descargas.
+El estado local, SQLite, .docs, logs y rutas privadas quedan fuera de la exportación.
+El ZIP contiene únicamente el contrato y sus recursos declarados, listo para revisión e importación.
+Victor.dev conserva sus plantillas, navegación y decisión editorial. Su importador debe registrar
+repositorio y commit de origen, resolver enlaces Markdown, aplicar idioma de respaldo y generar
+index.html, specs.html e info.html; download.html solo cuando haya una entrega real seleccionada.
+Hasta disponer de ese importador se mantiene la publicación manual. No elimines HTML existente.
+
+## ProjectBench
+
+Slug propuesto: `ProjectBench`; confirmar su ruta en Victor.dev antes de importar.
+Repositorio remoto, URL pública, licencia y release permanecen sin definir hasta verificarlos.
+Textos redactados a partir de README.md, pyproject.toml y la implementación local; se mantienen como presentación breve, sin copiar documentación extensa.

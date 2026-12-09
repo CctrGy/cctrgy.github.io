@@ -42,7 +42,7 @@ function translatableTextNodes() {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       const parent = node.parentElement;
-      if (!parent || ['SCRIPT', 'STYLE', 'CODE', 'PRE'].includes(parent.tagName)) return NodeFilter.FILTER_REJECT;
+      if (!parent || parent.closest('[data-project-content]') || ['SCRIPT', 'STYLE', 'CODE', 'PRE'].includes(parent.tagName)) return NodeFilter.FILTER_REJECT;
       return node.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
     }
   });
@@ -62,11 +62,11 @@ async function setLanguage(language) {
       const source = originalText.get(node);
       const cleanSource = source.trim();
       const translated = dictionary.strings[cleanSource];
-      if (translated) node.textContent = source.replace(cleanSource, translated);
+      node.textContent = translated ? source.replace(cleanSource, translated) : source;
     });
 
     document.documentElement.lang = dictionary.meta.code;
-    document.title = dictionary.titles[pageName] || document.title;
+    if (!document.body.dataset.publication) document.title = dictionary.titles[pageName] || document.title;
     document.querySelector('.language-select')?.setAttribute('aria-label', dictionary.strings.Idioma || 'Idioma');
     localStorage.setItem('portfolio-language', language);
   } catch (error) {
@@ -86,3 +86,4 @@ if (navigation) {
   languageSelect.addEventListener('change', (event) => setLanguage(event.target.value));
   setLanguage(savedLanguage);
 }
+

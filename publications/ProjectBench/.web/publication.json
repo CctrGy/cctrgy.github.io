@@ -1,0 +1,47 @@
+{
+  "format": "victordev.publication",
+  "schema": 1,
+  "project_id": "1ef3736d-9a9d-4eaa-80b3-10607fc1934b",
+  "name": "ProjectBench",
+  "slug": "ProjectBench",
+  "repository_url": null,
+  "website_url": null,
+  "maturity": "development",
+  "license": null,
+  "technologies": [
+    "Python",
+    "FastAPI",
+    "SQLite",
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "platforms": [
+    "Windows"
+  ],
+  "default_locale": "es",
+  "locales": {
+    "es": {
+      "summary": "Taller local para organizar proyectos de software, electrónica y PCB, documentación, herramientas y materiales.",
+      "overview": "content/es/overview.md",
+      "specs": "content/es/specs.md",
+      "installation": "content/es/installation.md"
+    }
+  },
+  "assets": {
+    "icon": null,
+    "screenshots": []
+  },
+  "channels": {
+    "issues": null,
+    "discussions": null
+  },
+  "distribution": {
+    "releases_url": null,
+    "selected_release": null
+  },
+  "placement": {
+    "featured": false,
+    "fair": false
+  }
+}
