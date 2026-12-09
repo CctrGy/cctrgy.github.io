@@ -118,11 +118,6 @@ async function setLanguage(language) {
 }
 
 if (navigation) {
-  document.querySelectorAll('.bench-languages a[lang]').forEach(link => {
-    link.addEventListener('click', () => {
-      try { localStorage.setItem('portfolio-language', link.lang); } catch {}
-    });
-  });
   const languageControl = document.createElement('label');
   languageControl.className = 'language-control';
   languageControl.innerHTML = '<span class="sr-only">Idioma</span><select class="language-select" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option><option value="ca">CA</option><option value="fr">FR</option></select>';

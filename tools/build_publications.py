@@ -119,7 +119,6 @@ def build(output):
             title = ui[key]
             nav = ''.join(f'<a href="{h(prefix + "/" + f)}"' + (' aria-current="page"' if filename == f else '') + f'>{h(ui[k])}</a>' for k, f in [('overview','index.html'),('specs','specs.html'),('installation','info.html')])
             routes = {loc: slug + ('' if loc == default else '/' + loc) + '/' + filename for loc in value['locales']}
-            languages = ' '.join(f'<a href="{h(routes[loc])}" lang="{h(loc)}"' + (' aria-current="true"' if loc == locale else '') + f'>{h(loc.upper())}</a>' for loc in value['locales'])
             facts = '<div class="case-meta">' + ''.join(f'<div><span>{h(label)}</span><b>{h(str(text))}</b></div>' for label, text in [(ui['maturityLabel'],ui['state']),(ui['licenseLabel'],value['license'] or ui['license']),(ui['platformLabel'],' · '.join(value['platforms']))]) + '</div>'
             links = f'<a class="button button-primary" href="{h(value["repository_url"])}">{h(ui["source"])}</a>' if value['repository_url'] else ''
             release = value['distribution']['selected_release']
@@ -130,7 +129,7 @@ def build(output):
             else:
                 links += '<p>' + h(ui['noRelease']) + '</p>'
             html = header.replace('{{base}}', '../' if locale == default else '../../')
-            replacements = {**{k:h(v) for k,v in ui.items()},'name':h(value['name']),'summary':h(content['summary']),'locale':h(locale),'title':h(title),'navigation':nav,'languages':languages,'facts':facts,'body':body,'links':links,'locale_routes':h(json.dumps(routes)),'icon_url':h(slug + '/' + value['assets']['icon']),'page_heading':'' if key=='overview' else '<p class="bench-page-heading">'+h(title)+'</p>'}
+            replacements = {**{k:h(v) for k,v in ui.items()},'name':h(value['name']),'summary':h(content['summary']),'locale':h(locale),'title':h(title),'navigation':nav,'facts':facts,'body':body,'links':links,'locale_routes':h(json.dumps(routes)),'icon_url':h(slug + '/' + value['assets']['icon']),'page_heading':'' if key=='overview' else '<p class="bench-page-heading">'+h(title)+'</p>'}
             for name, text in replacements.items():
                 html = html.replace('{{' + name + '}}', text)
             outputs[prefix + "/" + filename] = html.encode()
