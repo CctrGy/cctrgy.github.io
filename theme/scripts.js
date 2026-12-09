@@ -86,4 +86,3 @@ if (navigation) {
   languageSelect.addEventListener('change', (event) => setLanguage(event.target.value));
   setLanguage(savedLanguage);
 }
-
