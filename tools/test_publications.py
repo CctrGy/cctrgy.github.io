@@ -82,6 +82,26 @@ class PublicationsTest(unittest.TestCase):
             path.write_bytes(b'# ProjectBench\r\n\r\nTexto\r\n')
             self.assertEqual(expected, builder.source_hash(path))
 
+    def test_projectbench_identity_and_full_locale_routes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output=Path(directory)
+            paths=builder.build(output)
+            listing=(output/'projects.html').read_text(encoding='utf-8')
+            self.assertIn('projectbench-visual',listing)
+            self.assertIn('ProjectBench/assets/icon.svg',listing)
+            self.assertNotIn('project-visual git-visual"><div class="terminal-mini">ProjectBench',listing)
+            for locale in ['es','en','ca','fr']:
+                prefix='ProjectBench/' + ('' if locale=='es' else locale+'/')
+                for filename in ['index.html','specs.html','info.html']:
+                    with self.subTest(locale=locale,page=filename):
+                        self.assertIn(prefix+filename,paths)
+                        page=(output/prefix/filename).read_text(encoding='utf-8')
+                        self.assertIn(f'<html lang="{locale}">',page)
+                        self.assertIn(f'data-content-locale="{locale}"',page)
+                        self.assertIn('bench-hero',page)
+                        self.assertNotIn('{{',page)
+                        self.assertIn('ProjectBench/assets/icon.svg',page)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -26,10 +26,28 @@
       "overview": "content/es/overview.md",
       "specs": "content/es/specs.md",
       "installation": "content/es/installation.md"
+    },
+    "en": {
+      "summary": "A local workbench for software, electronics and PCB projects, documentation, tools and materials.",
+      "overview": "content/en/overview.md",
+      "specs": "content/en/specs.md",
+      "installation": "content/en/installation.md"
+    },
+    "ca": {
+      "summary": "Taller local per organitzar projectes de programari, electrònica i PCB, documentació, eines i materials.",
+      "overview": "content/ca/overview.md",
+      "specs": "content/ca/specs.md",
+      "installation": "content/ca/installation.md"
+    },
+    "fr": {
+      "summary": "Un atelier local pour organiser projets logiciels, électroniques et PCB, documentation, outils et matériaux.",
+      "overview": "content/fr/overview.md",
+      "specs": "content/fr/specs.md",
+      "installation": "content/fr/installation.md"
     }
   },
   "assets": {
-    "icon": null,
+    "icon": "assets/icon.svg",
     "screenshots": []
   },
   "channels": {

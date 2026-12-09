@@ -3,13 +3,23 @@
   "schema": 1,
   "project_id": "1ef3736d-9a9d-4eaa-80b3-10607fc1934b",
   "repository": "https://github.com/CctrGy/ProjectBench",
-  "commit": "cec47a77dd980924589d3a1b85641b15a9d63a1e",
+  "commit": "ff4942825d16d4a255500e0b06e30fb884a79cf8",
   "status": "git-verified",
   "files": {
-    "README.md": "9a5cdfbdc4c30fac6f50a4dd2c221bccc665d5c000e1861c732cc6371c919471",
+    "README.md": "6ec62fe2dd99a6f403f7ae225fcab514f2828791f143f0bc62aaea0e0c551dda",
+    "assets/icon.svg": "088eb9abaa8babf510ce152bc052ed61bfb2e1c89de4c43ae6e28b4336b9f447",
+    "content/ca/installation.md": "dbddf85e0640c9e494aa7a49875a98ff29c16e3cac976c6d6b4b7d9b0ecbb6a2",
+    "content/ca/overview.md": "1c6260ddce3e4afc7726edfb5901841e15bd3e2f5fc824707fad6afbd70564c4",
+    "content/ca/specs.md": "df565213dda44fa8f12705c4f84723ef2d2281e0c0a7655d66f1c211e3063a16",
+    "content/en/installation.md": "49614a5efc2bd3c22ef971ed25d18653e89a09e1c774a6ae7ab08e83ac82361a",
+    "content/en/overview.md": "930f65eeaa9d8fc2ce0863307acf0c0268c4ba2265f469480098d851fd711c12",
+    "content/en/specs.md": "5c699ce1bbd0509dc9ee17283c3b80f4a8519a6e21e959455d80dffaada9640c",
     "content/es/installation.md": "7cce539d8e376580896528dda8ccd4794783b2cb1b058eff37e0a8d0376e4f82",
     "content/es/overview.md": "8d9239a046cf8186bb03430583ff7c28b319a9feb10b8acc3cec1d34abe99cac",
     "content/es/specs.md": "839953d65ba8696182f2eccb8dfd61dcfdbb3046c1ae3aaf346dfbae9369c2a3",
-    "publication.json": "09aa8bfc730f466cabdc6dbbfe4ad846ee6307c9efb6d575fcd8b08213b9eecf"
+    "content/fr/installation.md": "5d6988681d6ebc5d0b92c4f0472137743fb8edb7dcb13fa9122a71d913604d91",
+    "content/fr/overview.md": "f866f167847be565d2d33c2f2783f38646f47522dafa8171af70a58919c1cc48",
+    "content/fr/specs.md": "995da47057136f984f1163161a20741bd77f23b8f551df631e4eeee88189832e",
+    "publication.json": "ab4d9cb754b89fb09fa1f6639c8ba7d3bfe78f0b5e4128e03c6abce0946893bb"
   }
 }

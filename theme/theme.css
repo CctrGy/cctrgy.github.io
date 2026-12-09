@@ -329,3 +329,4 @@
   .lanctl-action-primary { min-height: 112px; }
   .lanctl-repository { grid-column: auto; }
 }
+.project-language-note{padding:14px clamp(24px,8vw,120px);background:#e5ebdb;color:#42513e;font-size:14px;line-height:1.6;border-bottom:1px solid #17211b20}.project-language-note[hidden]{display:none}

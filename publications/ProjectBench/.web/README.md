@@ -18,3 +18,7 @@ Slug público conservado: `ProjectBench`; ruta en Victor.dev: `https://cctrgy.gi
 Repositorio verificado: `https://github.com/CctrGy/ProjectBench`; incidencias públicas en `/issues`.
 La licencia y la entrega seleccionada permanecen sin definir. El enlace a Releases no implica que exista una entrega publicada.
 Textos redactados a partir de README.md, pyproject.toml y la implementación local; se mantienen como presentación breve, sin copiar documentación extensa.
+
+## Identidad visual e idiomas
+
+`assets/icon.svg` es el símbolo propio de banco de trabajo preparado para ProjectBench. Los contenidos públicos están disponibles en español, inglés, catalán y francés; español sigue siendo el idioma de respaldo. Estas traducciones corresponden a la presentación pública, no declaran los idiomas disponibles dentro de la aplicación.

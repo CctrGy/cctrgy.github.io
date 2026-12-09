@@ -8,11 +8,13 @@ Para actualizar la copia pública desde un checkout limpio del repositorio ofici
 
 Python 3.11+: `python -m pip install -r tools/requirements-publications.txt` y `python tools/build_publications.py`. La salida predeterminada es build/preview, nunca el sitio publicado. Para regenerar los archivos versionados tras revisar las fuentes: `python tools/build_publications.py --output .`.
 
-El generador es un piloto deliberadamente limitado a ProjectBench. Valida el contrato con JSON Schema, comprueba los recursos seleccionados y renderiza Markdown sin HTML activo. Genera tres páginas, el catálogo por identidad, el listado y el inventario de salida. No elimina archivos ni migra los otros proyectos. La plantilla del listado conserva las entradas manuales existentes. Para editar esas entradas durante la transición, editar tools/templates/projects.html y regenerar. Los cambios propios de ProjectBench se hacen en su repositorio de origen y se vuelven a importar como una instantánea revisada.
+El generador es un piloto deliberadamente limitado a ProjectBench. Valida el contrato con JSON Schema, comprueba los recursos seleccionados y renderiza Markdown sin HTML activo. Genera tres páginas por idioma, el catálogo por identidad, el listado y el inventario de salida. No elimina archivos ni migra los otros proyectos. La plantilla del listado conserva las entradas manuales existentes. Para editar esas entradas durante la transición, editar tools/templates/projects.html y regenerar. Los cambios propios de ProjectBench se hacen en su repositorio de origen y se vuelven a importar como una instantánea revisada.
 
 ## Idiomas y navegación
 
-Los textos generales siguen en languajes/. Los textos particulares están en .web/content/. theme/scripts.js excluye el contenido marcado data-project-content de las sustituciones del diccionario y conserva el título específico. Cada idioma declarado genera páginas propias; el idioma predeterminado conserva la ruta corta. Solo se ofrece ES para este piloto. El contenido tiene lang explícito y un aviso de respaldo, aunque se traduzca la navegación general. Los recursos y enlaces Markdown se transforman teniendo en cuenta base href. La pestaña actual usa aria-current.
+Los textos generales siguen en languajes/. Los textos particulares están en .web/content/. theme/scripts.js excluye el contenido marcado data-project-content de las sustituciones del diccionario y conserva el título específico. Cada idioma declarado genera páginas propias; el idioma predeterminado conserva la ruta corta. ProjectBench ofrece ES, EN, CA y FR, con contenido completo y lang explícito. El selector mantiene la sección actual al cambiar de idioma. Los proyectos antiguos muestran un aviso cuando su diccionario solo traduce parte de la página. Los recursos y enlaces Markdown se transforman teniendo en cuenta base href. La pestaña actual usa aria-current.
+
+La presentación usa tools/templates/projectbench.html y theme/projectbench.css. El icono procede de .web/assets/icon.svg del proyecto. Los textos de interfaz específicos se mantienen en tools/publication_ui.json.
 
 ## Entregas y catálogo
 

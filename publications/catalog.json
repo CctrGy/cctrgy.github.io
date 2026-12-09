@@ -23,9 +23,9 @@
     },
     "source": {
       "repository": "https://github.com/CctrGy/ProjectBench",
-      "commit": "cec47a77dd980924589d3a1b85641b15a9d63a1e",
+      "commit": "ff4942825d16d4a255500e0b06e30fb884a79cf8",
       "status": "git-verified",
-      "manifest_sha256": "09aa8bfc730f466cabdc6dbbfe4ad846ee6307c9efb6d575fcd8b08213b9eecf"
+      "manifest_sha256": "ab4d9cb754b89fb09fa1f6639c8ba7d3bfe78f0b5e4128e03c6abce0946893bb"
     }
   }
 }

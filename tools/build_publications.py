@@ -78,7 +78,8 @@ def build(output):
         if not asset.startswith("assets/"):
             raise ValueError("Recurso fuera de assets/.")
         outputs[slug + "/" + asset] = inside(source, asset).read_bytes()
-    header = (ROOT / "tools/templates/project.html").read_text(encoding="utf-8")
+    header = (ROOT / "tools/templates/projectbench.html").read_text(encoding="utf-8")
+    ui_all = json.loads((ROOT / "tools/publication_ui.json").read_text(encoding="utf-8"))
     targets = {}
     for locale, content in value["locales"].items():
         prefix = slug + ("" if locale == default else "/" + locale)
@@ -111,25 +112,27 @@ def build(output):
                     if not target:
                         raise ValueError("Enlace local sin destino declarado: " + url)
                     token.attrSet(attr, target + ("#" + parsed.fragment if parsed.fragment else ""))
+            if tokens and tokens[0].type == 'heading_open' and tokens[1].content == value['name']:
+                tokens = tokens[3:]
             body = md.renderer.render(tokens, md.options, {})
-            nav = "".join(f'<a href="{h(prefix + "/" + f)}"' + (' aria-current="page"' if filename == f else '') + f'>{label}</a>'
-                          for f, label in (("index.html", "Resumen"), ("specs.html", "Especificaciones"), ("info.html", "Ficha e instalación")))
-            languages = " · ".join(f'<a href="{h(slug + ("" if loc == default else "/" + loc) + "/" + filename)}" lang="{h(loc)}">{h(loc.upper())}</a>' for loc in value["locales"])
-            facts = '<div class="case-meta">' + "".join(f'<div><span>{label}</span><b>{h(str(text))}</b></div>' for label, text in (
-                ("Madurez pública", {"unspecified": "Sin definir", "development": "En desarrollo", "beta": "Beta", "stable": "Estable"}[value["maturity"]]), ("Licencia", value["license"] or "Sin definir"), ("Plataformas", " · ".join(value["platforms"])))) + '</div>'
-            links = ''
-            if value["repository_url"]:
-                links += f'<a class="button button-primary" href="{h(value["repository_url"])}">Código fuente ↗</a>'
-            release = value["distribution"]["selected_release"]
+            ui = ui_all[locale]
+            title = ui[key]
+            nav = ''.join(f'<a href="{h(prefix + "/" + f)}"' + (' aria-current="page"' if filename == f else '') + f'>{h(ui[k])}</a>' for k, f in [('overview','index.html'),('specs','specs.html'),('installation','info.html')])
+            routes = {loc: slug + ('' if loc == default else '/' + loc) + '/' + filename for loc in value['locales']}
+            languages = ' '.join(f'<a href="{h(routes[loc])}" lang="{h(loc)}"' + (' aria-current="true"' if loc == locale else '') + f'>{h(loc.upper())}</a>' for loc in value['locales'])
+            facts = '<div class="case-meta">' + ''.join(f'<div><span>{h(label)}</span><b>{h(str(text))}</b></div>' for label, text in [(ui['maturityLabel'],ui['state']),(ui['licenseLabel'],value['license'] or ui['license']),(ui['platformLabel'],' · '.join(value['platforms']))]) + '</div>'
+            links = f'<a class="button button-primary" href="{h(value["repository_url"])}">{h(ui["source"])}</a>' if value['repository_url'] else ''
+            release = value['distribution']['selected_release']
             if release:
-                links += f'<p>Entrega declarada: {h(release["tag"])}' + (' · Preliminar' if release['prerelease'] else '') + '</p>'
-                for asset in release["assets"]:
-                    links += f'<a class="button button-primary" href="{h(asset["url"])}">Descargar {h(asset["name"])}</a>'
+                links += '<p>' + h(release['tag']) + '</p>'
+                for asset in release['assets']:
+                    links += f'<a class="button button-primary" href="{h(asset["url"])}">{h(asset["name"])}</a>'
             else:
-                links += '<p>Sin entrega pública seleccionada. No hay un instalador disponible en esta página.</p>'
-            html = header.replace("{{base}}", "../" if locale == default else "../../")
-            for name, text in {"name": h(value["name"]), "summary": h(content["summary"]), "locale": h(locale), "title": h(title), "navigation": nav, "languages": languages, "facts": facts, "body": body, "links": links}.items():
-                html = html.replace("{{" + name + "}}", text)
+                links += '<p>' + h(ui['noRelease']) + '</p>'
+            html = header.replace('{{base}}', '../' if locale == default else '../../')
+            replacements = {**{k:h(v) for k,v in ui.items()},'name':h(value['name']),'summary':h(content['summary']),'locale':h(locale),'title':h(title),'navigation':nav,'languages':languages,'facts':facts,'body':body,'links':links,'locale_routes':h(json.dumps(routes)),'icon_url':h(slug + '/' + value['assets']['icon']),'page_heading':'' if key=='overview' else '<p class="bench-page-heading">'+h(title)+'</p>'}
+            for name, text in replacements.items():
+                html = html.replace('{{' + name + '}}', text)
             outputs[prefix + "/" + filename] = html.encode()
     catalogue = {"project_id": value["project_id"], "slug": slug, "name": value["name"],
                  "summary": value["locales"][default]["summary"], "repository_url": value["repository_url"],
@@ -139,15 +142,17 @@ def build(output):
                             "manifest_sha256": source_hash(inside(source, "publication.json"))}}
     outputs["publications/catalog.json"] = (json.dumps({value["project_id"]: catalogue}, ensure_ascii=False, indent=2) + "\n").encode()
     projects = (ROOT / "tools/templates/projects.html").read_text(encoding="utf-8")
-    card = f'<a class="project-row reverse" data-project-content lang="{h(default)}" href="{h(slug)}/"><div class="project-visual git-visual"><div class="terminal-mini">ProjectBench<br><span>Proyectos · Partes · Materiales</span><br>Python · SQLite</div></div><div class="project-info"><span>04 · Taller local · En desarrollo</span><h2>{h(value["name"])}</h2><p>{h(catalogue["summary"])}</p><div class="chips">' + ''.join(f'<b>{h(t)}</b>' for t in value['technologies']) + '</div><strong>Ver proyecto ↗</strong></div></a>'
+    summaries = {loc:c['summary'] for loc,c in value['locales'].items()}
+    text_attr = lambda data: 'data-publication-texts="' + h(json.dumps(data,ensure_ascii=False)) + '"'
+    card = f'<a class="project-row reverse" data-project-content lang="{h(default)}" href="{h(slug)}/"><div class="project-visual projectbench-visual"><img class="projectbench-mark" src="{h(slug + "/" + value["assets"]["icon"])}" alt="Icono de ProjectBench" width="256" height="256"></div><div class="project-info"><span {text_attr({loc:u["cardLabel"] for loc,u in ui_all.items()})}>{h(ui_all[default]["cardLabel"])}</span><h2>{h(value["name"])}</h2><p {text_attr(summaries)}>{h(catalogue["summary"])}</p><div class="chips">' + ''.join(f'<b>{h(t)}</b>' for t in value['technologies']) + '</div><strong '+text_attr({loc:u['view'] for loc,u in ui_all.items()})+'>'+h(ui_all[default]['view'])+'</strong></div></a>'
     outputs['projects.html'] = projects.replace('{{publication-card}}', card).encode()
     contact = (ROOT / 'tools/templates/contact.html').read_text(encoding='utf-8')
     channel_links = ''
     for key, label in [('issues', 'Incidencias y propuestas'), ('discussions', 'Conversaciones')]:
         if value['channels'][key]:
-            channel_links += f'<a href="{h(value["channels"][key])}" target="_blank" rel="noreferrer"><span>{label}</span><b>Abrir en GitHub</b></a>'
+            channel_links += f'<a href="{h(value["channels"][key])}" target="_blank" rel="noreferrer"><span {text_attr({loc:u[key] for loc,u in ui_all.items()})}>{h(label)}</span><b {text_attr({loc:u["open"] for loc,u in ui_all.items()})}>Abrir en GitHub</b></a>'
     if value['repository_url']:
-        channel_links += f'<a href="{h(value["repository_url"])}" target="_blank" rel="noreferrer"><span>Código y documentación</span><b>Repositorio</b></a>'
+        channel_links += f'<a href="{h(value["repository_url"])}" target="_blank" rel="noreferrer"><span {text_attr({loc:u["codeDocs"] for loc,u in ui_all.items()})}>Código y documentación</span><b {text_attr({loc:u["repository"] for loc,u in ui_all.items()})}>Repositorio</b></a>'
     channel_card = f'<article class="docs-card" data-project-content data-project-id="{h(value["project_id"])}" lang="{h(default)}"><h2>{h(value["name"])}</h2><div class="channel-list">{channel_links}</div></article>'
     if contact.count('{{publication-channel}}') != 1:
         raise ValueError('Falta el punto de inserción de canales.')
