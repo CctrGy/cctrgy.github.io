@@ -4,8 +4,8 @@
   "project_id": "1ef3736d-9a9d-4eaa-80b3-10607fc1934b",
   "name": "ProjectBench",
   "slug": "ProjectBench",
-  "repository_url": null,
-  "website_url": null,
+  "repository_url": "https://github.com/CctrGy/ProjectBench",
+  "website_url": "https://cctrgy.github.io/ProjectBench/",
   "maturity": "development",
   "license": null,
   "technologies": [
@@ -33,11 +33,11 @@
     "screenshots": []
   },
   "channels": {
-    "issues": null,
+    "issues": "https://github.com/CctrGy/ProjectBench/issues",
     "discussions": null
   },
   "distribution": {
-    "releases_url": null,
+    "releases_url": "https://github.com/CctrGy/ProjectBench/releases",
     "selected_release": null
   },
   "placement": {

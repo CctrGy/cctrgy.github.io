@@ -1,8 +1,10 @@
 # Piloto de publicación: ProjectBench
 
-Las fuentes seleccionadas se conservan en ProjectBench/.web/. La identidad coincide con el manifiesto local del proyecto. No se ha encontrado un repositorio remoto ProjectBench accesible ni un commit de origen: catalog.json registra ambos como null y el estado local-unversioned-draft. Completar esa trazabilidad antes de publicar; no se inventa una revisión Git. El slug nuevo propuesto es ProjectBench, sin cambiar rutas existentes.
+Las fuentes seleccionadas se conservan en ProjectBench/.web/. Proceden de https://github.com/CctrGy/ProjectBench y su identidad coincide con .project/projectbench.json. ProjectBench/source.json registra el commit importado y los hashes de los archivos seleccionados; catalog.json conserva repositorio, commit y estado git-verified. Se mantiene la ruta pública /ProjectBench/.
 
 ## Construcción revisable
+
+Para actualizar la copia pública desde un checkout limpio del repositorio oficial, ejecutar python tools/import_projectbench.py --source C:/ruta/ProjectBench. El importador copia solo el manifiesto, README, contenidos y recursos declarados en .web/; verifica identidad y URLs y no publica. El generador rechaza modificaciones locales de la copia que no coincidan con los hashes registrados.
 
 Python 3.11+: `python -m pip install -r tools/requirements-publications.txt` y `python tools/build_publications.py`. La salida predeterminada es build/preview, nunca el sitio publicado. Para regenerar los archivos versionados tras revisar las fuentes: `python tools/build_publications.py --output .`.
 
@@ -14,6 +16,6 @@ Los textos generales siguen en languajes/. Los textos particulares están en .we
 
 ## Entregas y catálogo
 
-Sin licencia o release declaradas se muestra su ausencia y no se ofrecen descargas inventadas. Los datos de release, si se declaran, no se verifican automáticamente con GitHub. No hay canales particulares configurados, por lo que contact.html permanece sin enlaces ficticios. La portada y Feria mantienen su selección editorial. El catálogo inicial solo registra el piloto; los proyectos manuales aún no se han migrado. El importador general con revisión Git verificable y conciliación de identidades queda como siguiente fase.
+Sin licencia o release declaradas se muestra su ausencia y no se ofrecen descargas inventadas. Los datos de release, si se declaran, no se verifican automáticamente con GitHub. contact.html incluye los canales verificados de ProjectBench: repositorio e incidencias. No se inventan conversaciones. La plantilla tools/templates/contact.html conserva las tarjetas manuales de los otros proyectos. La portada y Feria mantienen su selección editorial. El catálogo inicial solo registra el piloto; los proyectos manuales aún no se han migrado. El importador general con revisión Git verificable y conciliación de identidades queda como siguiente fase.
 
-No se publica automáticamente. Revisar esta rama y la vista previa antes de fusionar o desplegar. Los archivos HTML de ProjectBench y projects.html son salidas generadas inventariadas; el resto del sitio se conserva.
+No se publica automáticamente. Revisar esta rama y la vista previa antes de fusionar o desplegar. Los archivos HTML de ProjectBench, projects.html y contact.html son salidas generadas inventariadas; el resto del sitio se conserva.

@@ -14,6 +14,7 @@ Hasta disponer de ese importador se mantiene la publicación manual. No elimines
 
 ## ProjectBench
 
-Slug propuesto: `ProjectBench`; confirmar su ruta en Victor.dev antes de importar.
-Repositorio remoto, URL pública, licencia y release permanecen sin definir hasta verificarlos.
+Slug público conservado: `ProjectBench`; ruta en Victor.dev: `https://cctrgy.github.io/ProjectBench/`.
+Repositorio verificado: `https://github.com/CctrGy/ProjectBench`; incidencias públicas en `/issues`.
+La licencia y la entrega seleccionada permanecen sin definir. El enlace a Releases no implica que exista una entrega publicada.
 Textos redactados a partir de README.md, pyproject.toml y la implementación local; se mantienen como presentación breve, sin copiar documentación extensa.

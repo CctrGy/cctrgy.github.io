@@ -1,0 +1,15 @@
+{
+  "format": "victordev.source",
+  "schema": 1,
+  "project_id": "1ef3736d-9a9d-4eaa-80b3-10607fc1934b",
+  "repository": "https://github.com/CctrGy/ProjectBench",
+  "commit": "cec47a77dd980924589d3a1b85641b15a9d63a1e",
+  "status": "git-verified",
+  "files": {
+    "README.md": "9a5cdfbdc4c30fac6f50a4dd2c221bccc665d5c000e1861c732cc6371c919471",
+    "content/es/installation.md": "7cce539d8e376580896528dda8ccd4794783b2cb1b058eff37e0a8d0376e4f82",
+    "content/es/overview.md": "8d9239a046cf8186bb03430583ff7c28b319a9feb10b8acc3cec1d34abe99cac",
+    "content/es/specs.md": "839953d65ba8696182f2eccb8dfd61dcfdbb3046c1ae3aaf346dfbae9369c2a3",
+    "publication.json": "09aa8bfc730f466cabdc6dbbfe4ad846ee6307c9efb6d575fcd8b08213b9eecf"
+  }
+}

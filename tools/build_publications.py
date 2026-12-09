@@ -5,11 +5,19 @@ from urllib.parse import urlsplit, unquote
 import argparse
 import hashlib
 import json
+import re
 
 from jsonschema import Draft202012Validator, FormatChecker
 from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def source_hash(path):
+    data = path.read_bytes()
+    if path.suffix in {'.md', '.json'}:
+        data = data.replace(b'\r\n', b'\n')
+    return hashlib.sha256(data).hexdigest()
 
 
 def inside(root, relative):
@@ -40,6 +48,24 @@ def build(output):
             for item in node:
                 check_urls(item)
     check_urls(value)
+    provenance = json.loads((ROOT / 'publications/ProjectBench/source.json').read_text(encoding='utf-8'))
+    if (provenance.get('format') != 'victordev.source' or provenance.get('schema') != 1
+            or provenance.get('project_id') != value['project_id']
+            or provenance.get('repository') != value['repository_url']
+            or provenance.get('status') != 'git-verified'
+            or not re.fullmatch(r'[0-9a-f]{40}', provenance.get('commit', ''))):
+        raise ValueError('La procedencia de las fuentes públicas es inválida.')
+    required = {'publication.json', 'README.md'}
+    for content in value['locales'].values():
+        required.update(content[k] for k in ('overview', 'specs', 'installation'))
+    required.update(s['path'] for s in value['assets']['screenshots'])
+    if value['assets']['icon']:
+        required.add(value['assets']['icon'])
+    if set(provenance['files']) != required:
+        raise ValueError('El inventario de fuentes no coincide con el contrato.')
+    for relative, expected in provenance['files'].items():
+        if source_hash(inside(source, relative)) != expected:
+            raise ValueError('La fuente ha cambiado; vuelve a importarla desde Git: ' + relative)
     slug = value["slug"]
     default = value["default_locale"]
     if default not in value["locales"]:
@@ -109,12 +135,23 @@ def build(output):
                  "summary": value["locales"][default]["summary"], "repository_url": value["repository_url"],
                  "channels": value["channels"], "technologies": value["technologies"],
                  "placement": {"featured": False, "fair": False},
-                 "source": {"repository": None, "commit": None, "status": "local-unversioned-draft",
-                            "manifest_sha256": hashlib.sha256(inside(source, "publication.json").read_bytes()).hexdigest()}}
+                 "source": {"repository": provenance['repository'], "commit": provenance['commit'], "status": provenance['status'],
+                            "manifest_sha256": source_hash(inside(source, "publication.json"))}}
     outputs["publications/catalog.json"] = (json.dumps({value["project_id"]: catalogue}, ensure_ascii=False, indent=2) + "\n").encode()
     projects = (ROOT / "tools/templates/projects.html").read_text(encoding="utf-8")
     card = f'<a class="project-row reverse" data-project-content lang="{h(default)}" href="{h(slug)}/"><div class="project-visual git-visual"><div class="terminal-mini">ProjectBench<br><span>Proyectos · Partes · Materiales</span><br>Python · SQLite</div></div><div class="project-info"><span>04 · Taller local · En desarrollo</span><h2>{h(value["name"])}</h2><p>{h(catalogue["summary"])}</p><div class="chips">' + ''.join(f'<b>{h(t)}</b>' for t in value['technologies']) + '</div><strong>Ver proyecto ↗</strong></div></a>'
     outputs['projects.html'] = projects.replace('{{publication-card}}', card).encode()
+    contact = (ROOT / 'tools/templates/contact.html').read_text(encoding='utf-8')
+    channel_links = ''
+    for key, label in [('issues', 'Incidencias y propuestas'), ('discussions', 'Conversaciones')]:
+        if value['channels'][key]:
+            channel_links += f'<a href="{h(value["channels"][key])}" target="_blank" rel="noreferrer"><span>{label}</span><b>Abrir en GitHub</b></a>'
+    if value['repository_url']:
+        channel_links += f'<a href="{h(value["repository_url"])}" target="_blank" rel="noreferrer"><span>Código y documentación</span><b>Repositorio</b></a>'
+    channel_card = f'<article class="docs-card" data-project-content data-project-id="{h(value["project_id"])}" lang="{h(default)}"><h2>{h(value["name"])}</h2><div class="channel-list">{channel_links}</div></article>'
+    if contact.count('{{publication-channel}}') != 1:
+        raise ValueError('Falta el punto de inserción de canales.')
+    outputs['contact.html'] = contact.replace('{{publication-channel}}', channel_card).encode()
     outputs['publications/generated-files.json'] = (json.dumps(sorted([*outputs, 'publications/generated-files.json']), indent=2) + "\n").encode()
     for relative, content in sorted(outputs.items()):
         path = (output / relative).resolve()

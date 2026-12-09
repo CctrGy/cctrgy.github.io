@@ -23,10 +23,19 @@ class PublicationsTest(unittest.TestCase):
             self.assertIn('aria-current="page"', page)
             self.assertIn('lang="es" data-project-content', page)
             self.assertNotIn('>Descargar ', page)
+            self.assertIn('href="https://github.com/CctrGy/ProjectBench"', page)
             listing = (output / "projects.html").read_text(encoding="utf-8")
             for slug in ("lanctl", "gitdroid", "PortWaver", "ProjectBench"):
                 self.assertIn('href="' + slug + '/"', listing)
             self.assertEqual(listing.count('href="ProjectBench/"'), 1)
+            contact = (output / 'contact.html').read_text(encoding='utf-8')
+            self.assertIn('href="https://github.com/CctrGy/ProjectBench/issues"', contact)
+            self.assertEqual(contact.count('<h2>ProjectBench</h2>'), 1)
+            catalogue = json.loads((output / 'publications/catalog.json').read_text(encoding='utf-8'))
+            source = catalogue['1ef3736d-9a9d-4eaa-80b3-10607fc1934b']['source']
+            self.assertEqual(source['repository'], 'https://github.com/CctrGy/ProjectBench')
+            self.assertEqual(source['status'], 'git-verified')
+            self.assertRegex(source['commit'], r'^[0-9a-f]{40}$')
 
     def test_invalid_source_fails_before_output(self):
         original = builder.ROOT
@@ -49,6 +58,29 @@ class PublicationsTest(unittest.TestCase):
                     builder.build(root / "preview")
         finally:
             builder.ROOT = original
+
+    def test_modified_snapshot_requires_reimport(self):
+        original = builder.ROOT
+        try:
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory) / 'site'
+                shutil.copytree(original, root, ignore=shutil.ignore_patterns('.git', '__pycache__', 'build'))
+                builder.ROOT = root
+                source = root / 'publications/ProjectBench/.web/content/es/overview.md'
+                source.write_text('# Contenido modificado sin importar\n', encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, 'vuelve a importarla'):
+                    builder.build(root / 'preview')
+                self.assertFalse((root / 'preview').exists())
+        finally:
+            builder.ROOT = original
+
+    def test_source_hash_ignores_checkout_line_endings(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'overview.md'
+            path.write_bytes(b'# ProjectBench\n\nTexto\n')
+            expected = builder.source_hash(path)
+            path.write_bytes(b'# ProjectBench\r\n\r\nTexto\r\n')
+            self.assertEqual(expected, builder.source_hash(path))
 
 
 if __name__ == "__main__":
